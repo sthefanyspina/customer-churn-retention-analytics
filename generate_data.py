@@ -444,9 +444,12 @@ plan_lookup = plans.set_index("plan_id")
 
 for payment_id in range(1, NUM_PAYMENTS + 1):
 
-    subscription_id = random.randint(
-        1,
-        len(subscriptions)
+    subscription_ids = subscriptions[
+        "subscription_id"
+    ].to_numpy()
+
+    subscription_id = random.choice(
+        subscription_ids
     )
 
     subscription = subscription_lookup.loc[
